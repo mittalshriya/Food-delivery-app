@@ -54,7 +54,6 @@ Ask for your usual order and TwiggyGenie can bring back your previous preference
 
 ## 📸 See TwiggyGenie in action
 
-![TwiggyGenie Momos-themed project preview](docs/images/twiggygenie-momos-overview.png)
 
 1. **Find your favourite food:** Ask for steamed momos under ₹300 and get suitable recommendations.
 2. **Review before ordering:** See the items, total, delivery address and estimated delivery time.
@@ -101,14 +100,6 @@ The same services power the web application, AI assistant and external MCP clien
 
 Open the live application and sign in using the demo accounts below.
 
-| Demo account | Password | Profile |
-|---|---|---|
-| veg@demo.twiggygenie.app | genie-demo-2026 | Vegetarian, peanut allergy, Bengaluru, ₹500 budget |
-| nonveg@demo.twiggygenie.app | genie-demo-2026 | Non-vegetarian, shellfish allergy, Chennai, ₹800 budget |
-
-These accounts are shared, so previous conversations may be visible. Create your own account for a fresh experience.
-
----
 
 ## 🔌 Connect through MCP
 
