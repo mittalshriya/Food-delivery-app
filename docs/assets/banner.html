@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TwiggyGenie banner</title>
+<!-- Source for docs/assets/banner.png. Render at 1280x340, device scale 2. -->
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Mono:wght@500;600&display=block" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1280px; height: 340px; overflow: hidden; background: transparent; }
+  body { padding: 4px; font-family: "Bricolage Grotesque", "Segoe UI", sans-serif; }
+  .card { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 28px; background: #0b6b46; color: #fff; }
+  .wrap { position: absolute; left: 76px; top: 60px; }
+  .kicker { font: 600 16px "IBM Plex Mono", monospace; letter-spacing: .13em; text-transform: uppercase; color: #a9dcc3; }
+  .kicker i { font-style: normal; color: #f2b632; }
+  h1 { margin-top: 14px; font-weight: 800; font-size: 112px; line-height: .95; letter-spacing: -.045em; font-variation-settings: "opsz" 96; }
+  h1 b { color: #f2b632; font-weight: 800; }
+  .tag { margin-top: 24px; font-size: 26px; font-weight: 500; color: #cfeadd; }
+  .tag b { color: #fff; font-weight: 800; }
+  .rail { position: absolute; right: 60px; top: 0; width: 392px; height: 26px; background: #17201b; border-radius: 0 0 6px 6px; }
+  .ticket { position: absolute; right: 80px; top: 16px; width: 352px; height: 300px; padding: 30px 26px 0; background: #fff; color: #17201b; rotate: 1.2deg;
+    clip-path: polygon(0 0, 100% 0, 100% 97%, 96% 100%, 92% 97%, 88% 100%, 84% 97%, 80% 100%, 76% 97%, 72% 100%, 68% 97%, 64% 100%, 60% 97%, 56% 100%, 52% 97%, 48% 100%, 44% 97%, 40% 100%, 36% 97%, 32% 100%, 28% 97%, 24% 100%, 20% 97%, 16% 100%, 12% 97%, 8% 100%, 4% 97%, 0 100%); }
+  .ticket h2 { font-size: 25px; font-weight: 800; letter-spacing: -.02em; }
+  .chips { display: flex; gap: 8px; margin: 9px 0 13px; font: 600 12.5px "IBM Plex Mono", monospace; }
+  .chips span { padding: 3px 8px; border: 1.5px solid #d93a1e; color: #b32c13; border-radius: 4px; }
+  .chips .veg { border-color: #0b6b46; color: #0b6b46; }
+  .row { display: flex; justify-content: space-between; padding: 10px 0; border-top: 1px solid #dde2dc; font: 500 15.5px "IBM Plex Mono", monospace; }
+  .total { border-top: 1.5px dashed #9aa69f; font-weight: 600; font-size: 19px; }
+  .stamp { position: absolute; left: 27px; top: 203px; padding: 5px 14px; border: 3px double #0b6b46; border-radius: 6px; color: #0b6b46; font-size: 23px; font-weight: 800; rotate: -5deg; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="wrap">
+    <p class="kicker">MCP ordering agent <i>·</i> India AI Open 2026</p>
+    <h1>Twiggy<b>Genie</b></h1>
+    <p class="tag">Order food by chatting. <b>Nothing is placed until you say yes.</b></p>
+  </div>
+  <div class="ticket">
+    <h2>Sweet Corner 85</h2>
+    <p class="chips"><span class="veg">Veg</span><span>No peanuts</span><span>Under ₹300</span></p>
+    <p class="row"><span>1 x Mysore Masala Dosa</span><span>₹272</span></p>
+    <p class="row total"><span>Total</span><span>₹272</span></p>
+    <p class="stamp">Haan, order placed</p>
+  </div>
+  <div class="rail"></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,38 @@
+# Decisions
+
+- **2026-12-21, one service:** API, MCP, agent and web run in one Node process, because one URL is simpler to deploy, test and keep awake.
+- **2026-12-21, Render over Vercel:** the simulator, SSE and MCP suit an always-on server better than short-lived functions.
+- **2026-12-21, Neon Postgres:** its free plan is permanent, while Render's free Postgres expires after 30 days.
+- **2026-12-21, PGlite locally:** real Postgres SQL with no install, so tests and `start.bat` need no Docker.
+- **2026-12-21, MCP SDK v2:** its handler serves both current and older protocol clients by default.
+- **2026-12-21, Genie calls `/mcp` over HTTP:** the brief asks for the same tools, and this also tests the real MCP path on every chat.
+- **2026-12-21, confirmation ids hidden from the model:** the model cannot misuse an id it never sees.
+- **2026-12-21, quantity edits inside `add_to_cart`:** `mode: set` covers "make it two" and removal while keeping exactly the eight required tools.
+- **2026-12-21, cross-city dish is a warning on add but blocked at preview:** the organisers' tests may add D0001 for any city, and no undeliverable order can still be placed.
+- **2026-12-21, simulator sleeps when idle:** constant polling would keep Neon awake and use up its free compute hours.
+- **2026-12-21, Hinglish as the bonus:** it needs no new screens and is covered by the same guardrail tests.
+- **2026-12-21, `ARCHITECTURE.md` in capitals:** the brief asks for that name, and one file avoids two versions drifting apart.
+- **2026-12-21, descriptions removed from MCP output:** they only repeat cuisine and city, so removing them closes the injection route for outside assistants too.
+- **2026-12-21, TypeScript 6.0:** the ESLint TypeScript plugin does not support TypeScript 7 yet.
+- **2026-12-21, small in-house router in `web/`:** five screens do not justify a routing library.
+- **2026-12-21, ESLint 9 in `web/`:** the accessibility plugin does not support ESLint 10 yet.
+- **2026-12-21, replies stream sentence by sentence:** each sentence is checked before it is shown, so a false "order placed" claim never reaches the user.
+- **2026-12-21, any reply that is not a clear yes cancels the pending preview:** asking again is cheaper than placing an order the user did not mean.
+- **2026-12-21, tests start from one seeded database dump:** starting a fresh database per file took 5 seconds each and caused timeouts.
+- **2026-12-21, Render free plan in Singapore:** closest region to India; the project must cost nothing, so an uptime check has to keep it awake.
+- **2026-12-21, confirmation ids never reach the browser:** the web app tells previews apart by the preview itself, and a new message closes the old card.
+- **2026-12-21, Gemini 3.5 Flash-Lite as the default model:** 3.8 Flash timed out on three of three probes, while Flash-Lite answered all three and costs less; safety does not depend on the model.
+- **2026-12-21, evals pace themselves:** the free tier allows 15 model calls a minute, so waiting is left out of latency and only provider errors are replayed.
+- **2026-12-21, a second Gemini model as backup, not Groq:** Gemini's free limits are per model and need no new key, while Groq's free token limit is too small for one tool-using reply.
+- **2026-12-21, a stated price limit survives "make it two":** the judges test budget traps, so Genie asks rather than going over, even though this fails our own case X01.
+- **2026-12-21, evals also score language and leaked ids:** the first run passed 96% while most English messages were answered in Hinglish.
+- **2026-12-21, production refuses to start without `DATABASE_URL`:** the built-in database ran out of memory on the 512 MB free server, while with Postgres the app uses about 160 MB.
+- **2026-12-21, one public branch:** GitHub shows only `main`; work happens on a local branch and is merged when checked.
+- **2026-12-21, the simulator timer re-arms for every new order:** live testing showed a new order waiting behind an older one with a later deadline.
+- **2026-12-21, a silent model counts as busy:** Gemini sometimes connected and never answered, so after 10 seconds the backup model takes over.
+- **2026-12-21, public test logins are created by the app:** the contest checklist asks for them, and their profiles are restored at every start.
+- **2026-12-21, code places the order, not the model:** live testing showed a busy free tier could block a simple yes, and removing the tool from the model is also safer.
+- **2026-12-21, evals stop when the daily quota is gone and keep the old results:** a run that could not reach the model had overwritten a good one.
+- **2026-12-22, "your usual" is calculated, not stored:** past orders already hold it, so nothing extra is kept about anyone and a changed allergy applies at once.
+- **2026-12-22, no ninth MCP tool for memory:** the contract names exactly eight tools.
+- **2026-12-22, a swap is one tool call:** as two calls the model sometimes left the old dish in the cart, so code now removes and adds in one transaction.

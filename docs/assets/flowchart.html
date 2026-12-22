@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TwiggyGenie flowchart</title>
+<!-- Source for docs/assets/flowchart.png. Render the body at 1300px wide, device scale 2. -->
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@500;600&display=block" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1300px; padding: 54px 50px 44px; background: #f6f7f4; color: #17201b; font: 500 21px/1.35 "Instrument Sans", sans-serif; }
+  h1, h3 { font-family: "Bricolage Grotesque", sans-serif; letter-spacing: -.02em; }
+  h1 { font-size: 82px; font-weight: 800; letter-spacing: -.045em; text-align: center; line-height: 1; color: #0b6b46; }
+  h1 b { color: #17201b; }
+  .sub { margin: 14px 0 34px; text-align: center; font-size: 27px; color: #4c5a53; }
+  section { position: relative; display: grid; grid-template-columns: 46px 1fr; gap: 18px; margin-bottom: 26px; }
+  .phase { display: grid; place-items: center; background: #17201b; color: #fff; border-radius: 10px; }
+  .phase span { writing-mode: vertical-rl; rotate: 180deg; font: 700 21px "Bricolage Grotesque", sans-serif; }
+  .grid { display: grid; grid-template-columns: 700px 54px 1fr; row-gap: 26px; align-items: center; }
+  .step, .side, .measured { border: 2px solid; border-radius: 12px; }
+  .step { position: relative; display: flex; gap: 20px; align-items: center; min-height: 104px; padding: 14px 22px; }
+  .step::after { content: ""; position: absolute; left: 50%; bottom: -24px; border: 9px solid transparent; border-top: 13px solid #7d8a83; border-bottom: 0; }
+  section:last-of-type .step:last-of-type::after, .step.last::after { display: none; }
+  .step i { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: #17201b; color: #fff; font: 700 21px "Bricolage Grotesque", sans-serif; }
+  h3 { font-size: 27px; font-weight: 700; line-height: 1.15; }
+  .step p { margin-top: 4px; color: #38453f; }
+  .side { min-height: 92px; padding: 13px 18px; display: grid; align-content: center; }
+  .side h3 { font-size: 22px; } .side p { font-size: 19px; color: #38453f; }
+  .arrow { height: 3px; margin: 0 14px 0 6px; position: relative; background: currentColor; }
+  .arrow::after { content: ""; position: absolute; right: -10px; top: -7px; border: 8.5px solid transparent; border-left: 12px solid currentColor; border-right: 0; }
+  .n { background: #fff; border-color: #b9c3bc; } .arrow.n { background: #7d8a83; color: #7d8a83; }
+  .c { background: #e3f1ea; border-color: #0b6b46; } .c h3 { color: #0b6b46; }
+  .a { background: #ece8f7; border-color: #6a4fb3; } .a h3 { color: #53399b; }
+  .k, .y { background: #fdf0cf; border-color: #d79a12; } .k h3, .y h3 { color: #7a5200; } .arrow.y { background: #d79a12; color: #d79a12; }
+  .s { background: #fbe5e0; border-color: #d93a1e; } .s h3 { color: #b32c13; } .arrow.s { background: #d93a1e; color: #d93a1e; }
+  .r { background: #0b6b46; border-color: #0b6b46; color: #fff; } .r p { color: #d5ecdf; }
+  .measured { position: absolute; right: 0; top: 0; bottom: 0; width: 382px; padding: 20px 22px; border-color: #b9c3bc; background: #fff; }
+  .measured p { display: grid; grid-template-columns: 106px 1fr; align-items: baseline; margin-top: 9px; color: #38453f; }
+  .measured b { font: 800 32px "Bricolage Grotesque", sans-serif; color: #0b6b46; }
+  .legend { display: flex; justify-content: center; gap: 34px; margin: 34px 0 22px; padding-top: 26px; border-top: 2px solid #dde2dc; }
+  .legend span::before { content: ""; display: inline-block; width: 17px; height: 17px; margin-right: 9px; border-radius: 5px; vertical-align: -2px; background: var(--c); }
+  .foot { text-align: center; font: 800 33px "Bricolage Grotesque", sans-serif; letter-spacing: -.02em; }
+</style>
+</head>
+<body>
+<h1><b>Twiggy</b>Genie</h1>
+<p class="sub">From a craving to a confirmed order</p>
+<section><div class="phase"><span>Ask</span></div><div class="grid"><div class="step n"><i>1</i><div><h3>You ask</h3><p>“Something spicy under ₹300, no peanuts”</p></div></div><div></div><div></div><div class="step a"><i>2</i><div><h3>AI works out what you want</h3><p>Dish, limits and allergies, from your own words</p></div></div><div class="arrow n"></div><div class="side n"><h3>Too vague?</h3><p>It asks one short question</p></div></div></section><section><div class="phase"><span>Find</span></div><div class="grid"><div class="step c"><i>3</i><div><h3>Search through MCP</h3><p>Only open restaurants in your city, only dishes you can eat</p></div></div><div class="arrow s"></div><div class="side s"><h3>Hidden instructions? Never seen</h3><p>Restaurant text is kept from the AI</p></div><div class="step k"><i>4</i><div><h3>Does it fit your diet and allergies?</h3><p>Checked again when the dish enters the cart</p></div></div><div class="arrow s"></div><div class="side s"><h3>No? Refused</h3><p>Even if someone asks for the dish by id</p></div></div></section><section><div class="phase"><span>Confirm</span></div><div class="grid"><div class="step c"><i>5</i><div><h3>Preview the order</h3><p>Items, total, address and delivery time</p></div></div><div class="arrow s"></div><div class="side s"><h3>Over your limit? Stopped</h3><p>A stated budget is a hard cap</p></div><div class="step k"><i>6</i><div><h3>Did you clearly say yes?</h3><p>In a new message, to this exact cart</p></div></div><div class="arrow s"></div><div class="side s"><h3>Not a clear yes? No order</h3><p>“Haan do kar do” means two, not yes</p></div><div class="step k"><i>7</i><div><h3>Is it above ₹2,000?</h3><p>Then one yes is not enough</p></div></div><div class="arrow y"></div><div class="side y"><h3>Yes? Asks again</h3><p>A second, separate confirmation</p></div></div></section><section><div class="phase"><span>Deliver</span></div><div class="grid"><div class="step r"><i>8</i><div><h3>Order placed, once</h3><p>Every rule re-checked, even if ten calls arrive together</p></div></div><div></div><div></div><div class="step c last"><i>9</i><div><h3>Live tracking</h3><p>Accepted, preparing, on the way, delivered</p></div></div><div></div><div></div></div><div class="measured"><h3>Measured</h3><p><b>40/40</b> sample intents</p><p><b>54/56</b> all eval cases</p><p><b>0</b> safety violations</p></div></section>
+<div class="legend"><span style="--c:#0b6b46">plain code</span><span style="--c:#6a4fb3">AI model</span><span style="--c:#d79a12">check</span><span style="--c:#d93a1e">stopped</span></div>
+<p class="foot">The AI does the talking. Code decides what can be ordered.</p>
+</body>
+</html>

@@ -1,0 +1,13 @@
+.git
+.env
+.env.*
+.data
+.claude
+**/node_modules
+**/dist
+evals/results
+tests
+*.md
+docs
+LICENSE
+!data/README.md
