@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <div align="center">
 
 <img src="docs/assets/banner.png" alt="TwiggyGenie: order food by chatting. Nothing is placed until you say yes." width="100%">
@@ -291,3 +292,7 @@ direction and phases are in [docs/](docs/).
 
 The code and documentation are released under the [MIT License](LICENSE). The dataset in `data/` and the
 challenge brief in [docs/PRD.md](docs/PRD.md) belong to the India AI Open organisers and are not covered by it.
+=======
+# Food-delivery-app
+AI-powered food ordering assistant that helps users discover restaurants, explore menus, get personalized food recommendations, and place orders through natural conversations.
+>>>>>>> b30ecbf336bf2882929bc8c22c7cf1eaf2346e4a
