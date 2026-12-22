@@ -7,6 +7,7 @@ TwiggyGenie is an AI-powered food ordering assistant that makes ordering food as
 But here's the important part: **nothing gets ordered until you explicitly say YES.**
 
 It checks dietary preferences, allergies and budgets using code-based safety rules, so an AI response cannot simply bypass them.
+![TwiggyGenie Banner](TwiggyGenie Momo Corner 85 Receipt.png)
 
 ✨ **Try it live** · 🔗 **Connect over MCP** · 📊 **Explore the results**
 
